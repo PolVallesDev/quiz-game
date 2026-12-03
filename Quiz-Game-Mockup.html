@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Game Web</title>
+  <style>
+/* ===== Variables ===== */
+:root {
+  --bg: #1b1633;
+  --bg-deep: #120e24;
+  --card: #261f47;
+  --card-alt: #30285a;
+  --line: #43396f;
+  --text: #f3efff;
+  --muted: #b3a9d6;
+  --accent: #ffb547;
+  --accent-ink: #2a1a00;
+  --correct: #2fbf71;
+  --incorrect: #ef4f5f;
+  --radius: 16px;
+  --font: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ===== Base ===== */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  font-family: var(--font);
+  color: var(--text);
+  background: radial-gradient(circle at 20% 0%, var(--bg) 0%, var(--bg-deep) 70%);
+}
+
+.hidden { display: none !important; }
+
+/* ===== Tarjeta central ===== */
+#app-container { width: 100%; max-width: 560px; }
+
+.screen {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 2rem 1.5rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
+  text-align: center;
+}
+
+h1 { margin: 0 0 .5rem; font-size: 2.6rem; letter-spacing: -.02em; }
+h2 { margin: 0; font-size: 1.4rem; line-height: 1.3; }
+.subtitle { color: var(--muted); margin: 0 0 1.5rem; }
+
+/* ===== Input ===== */
+.input-group { margin-bottom: 1.25rem; }
+
+input[type="text"] {
+  width: 100%;
+  padding: .9rem 1rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg-deep);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  text-align: center;
+}
+input[type="text"]::placeholder { color: var(--muted); }
+input[type="text"]:focus { outline: none; border-color: var(--accent); }
+
+/* ===== Botones ===== */
+.btn {
+  font: inherit;
+  font-weight: 600;
+  padding: .9rem 1.25rem;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  color: var(--text);
+  transition: transform .15s, background .15s, border-color .15s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(.98); }
+.btn:focus-visible, .option-btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.category-buttons { display: grid; gap: .75rem; }
+.btn-category { background: var(--card-alt); border-color: var(--line); }
+.btn-category:hover { border-color: var(--accent); }
+
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { background: #ffc46b; }
+.btn-secondary { background: var(--card-alt); border-color: var(--line); margin-top: 1.25rem; }
+.btn-secondary:hover { border-color: var(--accent); }
+.btn-outline { background: transparent; border-color: var(--line); }
+.btn-outline:hover { border-color: var(--muted); }
+
+/* ===== Pantalla de juego ===== */
+.quiz-header {
+  display: flex;
+  justify-content: space-between;
+  gap: .5rem;
+  flex-wrap: wrap;
+  font-size: .9rem;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+.quiz-header strong { color: var(--text); }
+
+.progress-bar-container {
+  height: 8px;
+  background: var(--bg-deep);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+.progress-bar {
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  border-radius: 99px;
+  transition: width .3s;
+}
+
+.question-container { margin-bottom: 1.25rem; }
+#question-number { display: block; color: var(--muted); font-size: .9rem; margin-bottom: .5rem; }
+
+.options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+
+.option-btn {
+  font: inherit;
+  padding: 1rem .75rem;
+  color: var(--text);
+  background: var(--card-alt);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.option-btn:hover:not(:disabled) { border-color: var(--accent); }
+.option-btn:disabled { cursor: default; }
+
+.option-btn.correct, .correct { background: var(--correct); border-color: var(--correct); color: #06210f; }
+.option-btn.incorrect, .incorrect { background: var(--incorrect); border-color: var(--incorrect); color: #fff; }
+
+/* ===== Resultados ===== */
+#final-score { font-size: 2rem; font-weight: 700; color: var(--accent); }
+.results-actions { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }
+
+/* ===== Móvil ===== */
+@media (max-width: 480px) {
+  .options-grid { grid-template-columns: 1fr; }
+  h1 { font-size: 2.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+/* RESPONSIVIDAD (MEDIA QUERIES) */
+
+@media (max-width: 600px) {
+
+  #app-container {
+
+    width: 95%;
+
+    padding: 1.25rem;
+
+  }
+
+  .category-buttons {
+
+    flex-direction: column;
+
+    gap: 0.75rem;
+
+  }
+
+  .quiz-header {
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 0.5rem;
+
+  }
+
+  .results-actions {
+
+    flex-direction: column;
+
+  }
+
+}
+
+</style>
+  <style>
+/* Presentación basada en el mockup del propio equipo. */
+:root {
+  --bg: #111111; --bg-deep: #111111; --card: #151515;
+  --card-alt: #202020; --line: #dedede; --text: #f2f2f2;
+  --muted: #bbbbbb; --accent: #ffb13b; --accent-ink: #17110a;
+  --correct: #50c96d; --incorrect: #ff696d;
+  --font: "Comic Sans MS", "Segoe Print", cursive;
+}
+body { background: var(--bg); padding: 2rem; }
+#app-container { max-width: 1050px; }
+.screen { border: 2px solid var(--line); border-radius: 6px 12px 8px 10px;
+  padding: 3rem; box-shadow: none; }
+h1 {font-size:clamp(2.5rem,6vw,4.7rem);font-weight:500;letter-spacing:.04em;margin-bottom:1.75rem;}
+h2 {font-size:1.7rem;font-weight:500;}
+label {display:block;margin:.75rem 0 .4rem;}
+input[type="text"],select {font:inherit;color:var(--text);background:var(--bg);
+  border:2px solid #489ee5;border-radius:4px;padding:.7rem;max-width:100%;}
+input[type="text"] {max-width:420px;}
+.category-buttons {display:flex;justify-content:center;gap:3rem;margin:1.5rem 0;}
+.category-buttons .btn {min-width:170px;font-size:1.5rem;border-radius:4px 8px 3px 6px;}
+[data-category="comida"] {background:#9e5708;}
+[data-category="deportes"] {background:#368bcf;}
+.records {color:var(--muted);}
+.records span {color:var(--accent);}
+.rules {border:1px dashed #717171;padding:1rem;text-align:left;max-width:720px;margin:1.5rem auto;}
+summary {cursor:pointer;padding:.5rem;font-size:1.1rem;}
+.quiz-header {align-items:center;margin-bottom:0;}
+.timer-box {display:flex;flex-direction:column;align-items:center;}
+#timer {font-size:3rem;color:var(--text);}
+.timer-box>span {color:var(--accent);font-size:1.2rem;}
+#difficulty-label {border:1px solid var(--accent);color:var(--accent);padding:.4rem;}
+#question-number {font-size:1rem;}
+.player-line {display:flex;justify-content:space-between;color:var(--muted);}
+#streak {color:var(--accent);}
+.progress-bar-container {border:1px solid var(--line);border-radius:0;height:10px;}
+.progress-bar {border-radius:0;}
+.play-grid {display:grid;grid-template-columns:1fr 1.65fr;gap:1rem;}
+.question-container {display:flex;flex-direction:column;justify-content:space-between;
+  text-align:left;border:2px solid var(--line);border-radius:20px;padding:1.2rem;margin:0;min-height:240px;}
+#category-label {color:var(--muted);margin-top:1rem;}
+.options-grid {border:2px solid var(--line);border-radius:20px;padding:.6rem;}
+.option-btn {font-size:1.1rem;min-height:100px;border:2px solid var(--line);border-radius:18px;background:var(--card-alt);}
+.option-btn:nth-child(4n+1) {background:#bc474d;}
+.option-btn:nth-child(4n+2) {background:#276b38;}
+.option-btn:nth-child(4n+3) {background:#347fc0;}
+.option-btn:nth-child(4n+4) {background:#995309;}
+.option-btn.correct {background:var(--correct);color:#082510;outline:3px solid var(--text);}
+.option-btn.incorrect {background:var(--incorrect);color:#171717;}
+.option-btn.discarded {opacity:.25;}
+.btn:disabled {opacity:.4;cursor:default;transform:none;}
+.help-buttons {display:flex;justify-content:center;gap:1rem;}
+#answer-explanation {min-height:2rem;color:var(--accent);}
+.time-critical {color:var(--incorrect)!important;}
+.score-big,#final-score {font-size:3rem;color:var(--correct);margin:1rem;}
+#record-message {color:var(--accent);}
+.result-stats {display:flex;justify-content:center;gap:1rem;margin:1.5rem 0;}
+.result-stats p {border:1px solid var(--line);padding:.8rem;min-width:120px;}
+.result-stats strong {display:block;font-size:1.8rem;}
+.result-stats span {display:block;color:var(--muted);}
+#answers-list,#ranking-list {text-align:left;padding-left:1.5rem;}
+#answers-list li,#ranking-list li {margin:.75rem 0;}
+.results-actions .btn-primary {background:#bd57d7;color:#fff;}
+.results-actions .btn-outline {background:#ed6168;color:#171717;}
+#load-message,#ranking-warning {color:var(--incorrect);}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible {outline:3px solid #65baff;outline-offset:3px;}
+
+body.tema-dia {
+  --bg:#f4efe5;--bg-deep:#eee7d9;--card:#fffdf6;--card-alt:#f4eee2;
+  --line:#36332f;--text:#24211e;--muted:#665d52;--accent:#8e4a00;
+}
+body.tema-dia .option-btn {color:#fff;}
+body.tema-dia .option-btn.correct,body.tema-dia .option-btn.incorrect {color:#111;}
+
+</style>
+  <style>
+/* Ajustes de Sergi para que la misma pantalla se pueda usar en móvil. */
+* {box-sizing:border-box;}
+.screen,.play-grid,.options-grid,.question-container {min-width:0;}
+button,h2,p,li {overflow-wrap:anywhere;}
+select,button {min-height:44px;}
+@media(max-width:800px) {
+  body {padding:1rem;}
+  .screen {padding:1.5rem;}
+  .play-grid {grid-template-columns:1fr;}
+  .question-container {min-height:150px;}
+  .quiz-header {gap:.6rem;}
+}
+@media(max-width:600px) {
+  body {padding:.5rem;}
+  #app-container {width:100%;padding:0;}
+  .screen {padding:1rem;}
+  .category-buttons {gap:.75rem;flex-direction:column;}
+  .category-buttons .btn {min-width:0;}
+  .quiz-header {display:grid;grid-template-columns:1fr 1fr;align-items:center;}
+  .timer-box {grid-column:2;grid-row:1/3;}
+  .options-grid {grid-template-columns:1fr;}
+  .option-btn {min-height:65px;}
+  .help-buttons {flex-wrap:wrap;gap:.5rem;}
+  .help-buttons .btn {padding:.6rem;}
+  .result-stats {flex-wrap:wrap;gap:.5rem;}
+  .result-stats p {min-width:0;flex:1 1 80px;padding:.5rem;}
+  .results-actions {display:flex;flex-direction:column;}
+}
+
+</style>
+</head>
+<body>
+  <main id="app-container">
+    <section id="start-screen" class="screen">
+      <h1>QUIZ GAME</h1>
+      <button type="button" class="btn btn-outline" id="theme-toggle" aria-pressed="false">Cambiar a día</button>
+      <label for="player-name">Tu nombre</label>
+      <input type="text" id="player-name" maxlength="30" placeholder="Tu nombre..." autocomplete="off">
+      <label for="quiz-length">Preguntas del test</label>
+      <select id="quiz-length">
+        <option value="10">10 preguntas</option>
+        <option value="15">15 preguntas</option>
+        <option value="20">20 preguntas</option>
+      </select>
+      <p class="subtitle">Elige una categoría para empezar</p>
+      <div class="category-buttons">
+        <button type="button" class="btn btn-category" data-category="comida">Comida</button>
+        <button type="button" class="btn btn-category" data-category="deportes">Deportes</button>
+      </div>
+      <p class="records">Récord Comida: <span id="record-comida">—</span>
+        &nbsp; Récord Deportes: <span id="record-deportes">—</span></p>
+      <p id="load-message" role="status"></p>
+      <details class="rules">
+        <summary>Cómo se juega</summary>
+        <p>Elige 10, 15 o 20 preguntas. Cada test mezcla preguntas aleatorias de la categoría, sin repetir, y tiene cinco minutos en total.</p>
+        <p>Un acierto suma 100, 150 o 200 según dificultad, hasta 50 extra por rapidez y 25 extra desde el tercer acierto seguido. Un fallo no suma y rompe la racha.</p>
+        <p>Cada ayuda se usa una vez: 50/50 elimina dos opciones incorrectas, +15 s añade tiempo y Saltar no suma ni cuenta como fallo, pero rompe la racha. Pulsa Siguiente después de leer la explicación.</p>
+        <p>Al completar el test o agotar el tiempo verás los resultados. El ranking se guarda en este navegador, separado por categoría y número de preguntas.</p>
+      </details>
+    </section>
+    <section id="quiz-screen" class="screen hidden">
+      <header class="quiz-header">
+        <span id="difficulty-label">Pregunta</span>
+        <div class="timer-box"><strong id="timer">5:00</strong>
+          <span><strong id="current-score">0</strong> puntos</span></div>
+        <span id="question-number">1 / 10</span>
+      </header>
+      <p class="player-line">Jugador: <strong id="display-player-name">—</strong>
+        <span id="streak">Racha: 0</span></p>
+      <div class="progress-bar-container"><div id="progress-bar" class="progress-bar"></div></div>
+      <div class="play-grid">
+        <div class="question-container"><h2 id="question-text">Preparando pregunta...</h2>
+          <span id="category-label"></span></div>
+        <div id="options-container" class="options-grid"></div>
+      </div>
+      <p id="answer-explanation" aria-live="polite"></p>
+      <div class="help-buttons">
+        <button type="button" class="btn btn-secondary" id="help-half" disabled>50/50</button>
+        <button type="button" class="btn btn-secondary" id="help-time" disabled>+15 s</button>
+        <button type="button" class="btn btn-secondary" id="help-skip" disabled>Saltar</button>
+      </div>
+      <button type="button" id="next-btn" class="btn btn-primary hidden">Siguiente pregunta</button>
+    </section>
+    <section id="results-screen" class="screen hidden">
+      <h2>Puntuación final</h2>
+      <p>¡Bien jugado, <span id="final-player-name"></span>!</p>
+      <p id="end-reason"></p>
+      <p class="score-big"><span id="final-score">0</span> puntos</p>
+      <p id="max-score"></p>
+      <p id="record-message" role="status"></p>
+      <div class="result-stats">
+        <p><strong id="correct-count">0</strong><span>aciertos</span></p>
+        <p><strong id="best-streak">0</strong><span>mejor racha</span></p>
+        <p><strong id="accuracy">0%</strong><span>aciertos del test</span></p>
+      </div>
+      <p>Fallos: <span id="incorrect-count">0</span> · Saltadas: <span id="skip-count">0</span>
+        · Sin responder: <span id="pending-count">0</span></p>
+      <details><summary>Ver mis respuestas</summary><ol id="answers-list"></ol></details>
+      <details><summary>Ranking Top 5 de este test</summary><ol id="ranking-list"></ol></details>
+      <p id="ranking-warning" role="status"></p>
+      <div class="results-actions">
+        <button type="button" id="restart-btn" class="btn btn-primary">Volver a jugar</button>
+        <button type="button" id="exit-btn" class="btn btn-outline">Salir</button>
+      </div>
+    </section>
+  </main>
+  <script>
+document.addEventListener('DOMContentLoaded', () => {
+  const boton = document.getElementById('theme-toggle');
+  boton.addEventListener('click', () => {
+    const dia = document.body.classList.toggle('tema-dia');
+    boton.textContent = dia ? 'Cambiar a noche' : 'Cambiar a día';
+    boton.setAttribute('aria-pressed',String(dia));
+  });
+});
+
+</script>
+  <script>
+// Las siguientes entregas activan las ayudas una a una.
+const AYUDAS_ACTIVAS = { mitad: true, tiempo: true, salto: true };
+window.QuizExtras = (() => {
+  const clave = 'quiz-clase-tests-v2';
+  const ids = { mitad: 'help-half', tiempo: 'help-time', salto: 'help-skip' };
+  let contexto = null;
+  let usados = {};
+  let guardado = false;
+  function leer() {
+    try {
+      const datos = JSON.parse(localStorage.getItem(clave) || '[]');
+      return Array.isArray(datos) ? datos.filter(d => typeof d.nombre === 'string' &&
+        ['deportes','comida'].includes(d.categoria) && [10,15,20].includes(d.total) &&
+        Number.isFinite(d.puntos) && d.puntos >= 0) : [];
+    } catch { return []; }
+  }
+  function mostrarRanking(estado) {
+    const total = estado?.total || Number(document.getElementById('quiz-length').value);
+    const categoria = estado?.categoria;
+    const datos = leer();
+    for (const cat of ['deportes','comida']) {
+      const mejor = datos.filter(d => d.categoria === cat && d.total === total)
+        .sort((a,b) => b.puntos-a.puntos)[0];
+      document.getElementById('record-'+cat).textContent = mejor ? mejor.puntos + ' puntos' : '—';
+    }
+    const lista = document.getElementById('ranking-list');
+    lista.replaceChildren();
+    const mejores = datos.filter(d => d.total === total && (!categoria || d.categoria === categoria))
+      .sort((a,b) => b.puntos-a.puntos).slice(0,5);
+    for (const d of mejores) {
+      const li = document.createElement('li');
+      li.textContent = d.nombre + ': ' + d.puntos + ' puntos (' + d.categoria + ', ' + d.total + ' preguntas)';
+      lista.appendChild(li);
+    }
+    if (!mejores.length) {
+      const li = document.createElement('li');
+      li.textContent = 'Todavía no hay puntuaciones para este test.';
+      lista.appendChild(li);
+    }
+  }
+  function actualizar() {
+    for (const [tipo,id] of Object.entries(ids)) {
+      document.getElementById(id).disabled = !AYUDAS_ACTIVAS[tipo] ||
+        !contexto || usados[tipo] || contexto.estado.resuelta || contexto.estado.terminada;
+    }
+  }
+  function usar(tipo) {
+    if (!AYUDAS_ACTIVAS[tipo] || !contexto || usados[tipo] ||
+        contexto.estado.resuelta || contexto.estado.terminada || !contexto.estaActiva()) return;
+    usados[tipo] = true;
+    if (tipo === 'mitad') {
+      const incorrectas = [0,1,2,3].filter(i => i !== contexto.pregunta().correcta);
+      for (let i=incorrectas.length-1; i>0; i--) {
+        const j=Math.floor(Math.random()*(i+1));
+        [incorrectas[i],incorrectas[j]]=[incorrectas[j],incorrectas[i]];
+      }
+      const botones = document.querySelectorAll('.option-btn');
+      incorrectas.slice(0,2).forEach(i => {botones[i].disabled=true;botones[i].classList.add('discarded');});
+    }
+    if (tipo === 'tiempo') contexto.sumarTiempo(15);
+    if (tipo === 'salto') contexto.saltar();
+    actualizar();
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    for (const [tipo,id] of Object.entries(ids)) {
+      document.getElementById(id).addEventListener('click', () => usar(tipo));
+    }
+    document.getElementById('quiz-length').addEventListener('change', () => mostrarRanking());
+    mostrarRanking();
+    actualizar();
+  });
+  return {
+    iniciar(c) {contexto=c;usados={};guardado=false;actualizar();},
+    actualizar, mostrarRanking,
+    guardarResultado(estado) {
+      if (guardado) return {record:false};
+      guardado=true;
+      const datos=leer();
+      const anteriores=datos.filter(d => d.categoria===estado.categoria && d.total===estado.total);
+      const record=estado.puntos>0 && anteriores.every(d => d.puntos<estado.puntos);
+      datos.push({nombre:estado.nombre,puntos:estado.puntos,categoria:estado.categoria,total:estado.total});
+      const guardar=[];
+      for(const categoria of ['deportes','comida'])for(const total of [10,15,20]) {
+        guardar.push(...datos.filter(d => d.categoria===categoria && d.total===total)
+          .sort((a,b) => b.puntos-a.puntos).slice(0,5));
+      }
+      let persistido=true;
+      try {localStorage.setItem(clave,JSON.stringify(guardar));}
+      catch {persistido=false;}
+      mostrarRanking(estado);
+      if(!persistido)document.getElementById('ranking-warning').textContent=
+        'El navegador no ha permitido guardar esta puntuación.';
+      else document.getElementById('ranking-warning').textContent='';
+      return {record:record && persistido};
+    }
+  };
+})();
+
+</script>
+  <script>
+// Preguntas y reglas de esta entrega: tests de 10, 15 o 20 preguntas.
+let banco = null;
+let intervalo = null;
+let fin = 0;
+let cargando = false;
+const puntosBase = { facil: 100, media: 150, dificil: 200 };
+const partida = {
+  nombre: '', categoria: '', total: 0, preguntas: [], indice: 0,
+  puntos: 0, aciertos: 0, fallos: 0, saltadas: 0, racha: 0,
+  mejorRacha: 0, resuelta: false, terminada: true, respuestas: []
+};
+const porId = id => document.getElementById(id);
+
+function mezclar(lista) {
+  const copia = [...lista];
+  for (let i = copia.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copia[i], copia[j]] = [copia[j], copia[i]];
+  }
+  return copia;
+}
+
+async function cargarPreguntas() {
+  if (banco) return;
+  const datos = {
+  "deportes": [
+    {
+      "pregunta": "¿Cuántos jugadores tiene un equipo de fútbol en el campo?",
+      "opciones": [
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "correcta": 2,
+      "explicacion": "Un equipo de fútbol juega con once jugadores, incluido el portero.",
+      "id": "deportes-01",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Cuántos minutos dura un partido NBA sin prórrogas?",
+      "opciones": [
+        "48",
+        "60",
+        "50",
+        "40"
+      ],
+      "correcta": 0,
+      "explicacion": "Se disputan cuatro cuartos de doce minutos.",
+      "id": "deportes-02",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Quién ganó el Mundial de fútbol de 2022?",
+      "opciones": [
+        "Argentina",
+        "España",
+        "Francia",
+        "Brasil"
+      ],
+      "correcta": 0,
+      "explicacion": "Argentina ganó la final a Francia en la tanda de penaltis.",
+      "id": "deportes-03",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Con qué se golpea la pelota en tenis?",
+      "opciones": [
+        "Mano",
+        "Bate",
+        "Raqueta",
+        "Palo"
+      ],
+      "correcta": 2,
+      "explicacion": "En tenis se utiliza una raqueta.",
+      "id": "deportes-04",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Cuántos aros tiene el símbolo olímpico?",
+      "opciones": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "correcta": 2,
+      "explicacion": "El símbolo olímpico contiene cinco aros entrelazados.",
+      "id": "deportes-05",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿En qué deporte se utiliza un volante?",
+      "opciones": [
+        "Fútbol",
+        "Natación",
+        "Baloncesto",
+        "Bádminton"
+      ],
+      "correcta": 3,
+      "explicacion": "El volante sustituye a la pelota en bádminton.",
+      "id": "deportes-06",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Cuántos jugadores por equipo hay en la pista de baloncesto?",
+      "opciones": [
+        "6",
+        "7",
+        "4",
+        "5"
+      ],
+      "correcta": 3,
+      "explicacion": "Cada equipo juega con cinco jugadores en la pista.",
+      "id": "deportes-07",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Qué estilo de natación comparte nombre con un insecto?",
+      "opciones": [
+        "Mariposa",
+        "Crol",
+        "Espalda",
+        "Braza"
+      ],
+      "correcta": 0,
+      "explicacion": "Mariposa es uno de los cuatro estilos de natación.",
+      "id": "deportes-08",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿En qué deporte se corre el Tour de Francia?",
+      "opciones": [
+        "Atletismo",
+        "Ciclismo",
+        "Motociclismo",
+        "Esquí"
+      ],
+      "correcta": 1,
+      "explicacion": "El Tour de Francia es una competición ciclista por etapas.",
+      "id": "deportes-09",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Qué pieza de ajedrez se mueve en forma de L?",
+      "opciones": [
+        "Alfil",
+        "Caballo",
+        "Reina",
+        "Torre"
+      ],
+      "correcta": 1,
+      "explicacion": "El caballo combina dos casillas en una dirección y una perpendicular.",
+      "id": "deportes-10",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Cuántos metros tiene una carrera de 100 metros?",
+      "opciones": [
+        "200",
+        "400",
+        "50",
+        "100"
+      ],
+      "correcta": 3,
+      "explicacion": "La distancia de esa prueba es de cien metros.",
+      "id": "deportes-11",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Qué deporte se practica en un tatami?",
+      "opciones": [
+        "Remo",
+        "Judo",
+        "Tenis",
+        "Golf"
+      ],
+      "correcta": 1,
+      "explicacion": "El tatami es la superficie utilizada en judo.",
+      "id": "deportes-12",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Qué objeto se introduce en el hoyo en golf?",
+      "opciones": [
+        "Disco",
+        "Pelota",
+        "Volante",
+        "Aro"
+      ],
+      "correcta": 1,
+      "explicacion": "El objetivo es introducir una pelota en los hoyos.",
+      "id": "deportes-13",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Cuál de estos deportes se practica en el agua?",
+      "opciones": [
+        "Balonmano",
+        "Waterpolo",
+        "Voleibol",
+        "Esgrima"
+      ],
+      "correcta": 1,
+      "explicacion": "El waterpolo se juega en una piscina.",
+      "id": "deportes-14",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Cuántos jugadores por equipo hay en pista en voleibol de sala?",
+      "opciones": [
+        "6",
+        "8",
+        "4",
+        "5"
+      ],
+      "correcta": 0,
+      "explicacion": "En voleibol de sala juegan seis jugadores por equipo.",
+      "id": "deportes-15",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Qué jugador de fútbol puede usar las manos dentro de su propia área?",
+      "opciones": [
+        "Centrocampista",
+        "Delantero",
+        "Portero",
+        "Defensa"
+      ],
+      "correcta": 2,
+      "explicacion": "El portero puede usar las manos dentro de su propia área.",
+      "id": "deportes-16",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Qué separa las dos mitades de una pista de tenis?",
+      "opciones": [
+        "Una red",
+        "Una pared",
+        "Un aro",
+        "Una portería"
+      ],
+      "correcta": 0,
+      "explicacion": "Una red divide la pista en dos mitades.",
+      "id": "deportes-17",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Dónde se disputa habitualmente un combate de boxeo?",
+      "opciones": [
+        "En una piscina",
+        "En un velódromo",
+        "En una pista de hielo",
+        "En un ring"
+      ],
+      "correcta": 3,
+      "explicacion": "El espacio de combate del boxeo se llama ring.",
+      "id": "deportes-18",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Sobre qué superficie se practica el esquí alpino?",
+      "opciones": [
+        "Asfalto",
+        "Hierba",
+        "Arena",
+        "Nieve"
+      ],
+      "correcta": 3,
+      "explicacion": "El esquí alpino se practica sobre nieve.",
+      "id": "deportes-19",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Qué deporte utiliza un disco llamado puck?",
+      "opciones": [
+        "Fútbol",
+        "Hockey sobre hielo",
+        "Tenis",
+        "Voleibol"
+      ],
+      "correcta": 1,
+      "explicacion": "En hockey sobre hielo se golpea un disco o puck.",
+      "id": "deportes-20",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Qué distancia oficial tiene un maratón?",
+      "opciones": [
+        "10 km",
+        "21,0975 km",
+        "42,195 km",
+        "50 km"
+      ],
+      "correcta": 2,
+      "explicacion": "La distancia del maratón es de 42 kilómetros y 195 metros.",
+      "id": "deportes-21",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Qué tres disciplinas forman un triatlón?",
+      "opciones": [
+        "Tenis, golf y remo",
+        "Fútbol, baloncesto y voleibol",
+        "Esquí, salto y patinaje",
+        "Natación, ciclismo y carrera"
+      ],
+      "correcta": 3,
+      "explicacion": "El triatlón combina natación, ciclismo y carrera a pie.",
+      "id": "deportes-22",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Qué forma tiene un balón de rugby?",
+      "opciones": [
+        "Plana",
+        "Cilíndrica",
+        "Ovalada",
+        "Cúbica"
+      ],
+      "correcta": 2,
+      "explicacion": "El balón de rugby es ovalado.",
+      "id": "deportes-23",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿A qué distancia de la portería está el punto de penalti en fútbol?",
+      "opciones": [
+        "15 metros",
+        "7 metros",
+        "9 metros",
+        "11 metros"
+      ],
+      "correcta": 3,
+      "explicacion": "El punto de penalti se sitúa a once metros de la línea de gol.",
+      "id": "deportes-24",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Con qué se golpea la pelota en béisbol?",
+      "opciones": [
+        "Raqueta",
+        "Bate",
+        "Pala de remo",
+        "Guante de boxeo"
+      ],
+      "correcta": 1,
+      "explicacion": "El bateador utiliza un bate.",
+      "id": "deportes-25",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Cuántos jugadores de balonmano por equipo hay en la pista, incluido el portero?",
+      "opciones": [
+        "6",
+        "7",
+        "11",
+        "5"
+      ],
+      "correcta": 1,
+      "explicacion": "En balonmano juegan siete, incluido el portero.",
+      "id": "deportes-26",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Cuánto mide una vuelta por la calle interior de una pista estándar al aire libre de atletismo?",
+      "opciones": [
+        "400 metros",
+        "800 metros",
+        "100 metros",
+        "200 metros"
+      ],
+      "correcta": 0,
+      "explicacion": "Una vuelta a una pista estándar de atletismo mide cuatrocientos metros por su calle interior.",
+      "id": "deportes-27",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Cuántos puntos vale un tiro libre acertado en baloncesto?",
+      "opciones": [
+        "4",
+        "1",
+        "2",
+        "3"
+      ],
+      "correcta": 1,
+      "explicacion": "Cada tiro libre acertado vale un punto.",
+      "id": "deportes-28",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Qué prueba de atletismo consiste en superar un listón con ayuda de una pértiga?",
+      "opciones": [
+        "Salto con pértiga",
+        "Lanzamiento de peso",
+        "Salto de longitud",
+        "Carrera de vallas"
+      ],
+      "correcta": 0,
+      "explicacion": "La pértiga sirve para impulsarse por encima del listón.",
+      "id": "deportes-29",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Qué deporte se practica con florete, espada o sable?",
+      "opciones": [
+        "Tiro con arco",
+        "Golf",
+        "Remo",
+        "Esgrima"
+      ],
+      "correcta": 3,
+      "explicacion": "Estas son las tres armas de la esgrima.",
+      "id": "deportes-30",
+      "dificultad": "dificil"
+    }
+  ],
+  "comida": [
+    {
+      "pregunta": "¿Cuál es el ingrediente principal del guacamole?",
+      "opciones": [
+        "Tomate",
+        "Aguacate",
+        "Pepino",
+        "Cebolla"
+      ],
+      "correcta": 1,
+      "explicacion": "El guacamole se prepara principalmente con aguacate.",
+      "id": "comida-01",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Con qué país se asocia tradicionalmente la pizza?",
+      "opciones": [
+        "Italia",
+        "España",
+        "Francia",
+        "Grecia"
+      ],
+      "correcta": 0,
+      "explicacion": "La pizza moderna está especialmente vinculada a Nápoles, Italia.",
+      "id": "comida-02",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Qué pasta tiene forma de tubo corto con corte inclinado?",
+      "opciones": [
+        "Penne",
+        "Farfalle",
+        "Spaghetti",
+        "Lasaña"
+      ],
+      "correcta": 0,
+      "explicacion": "Los penne tienen forma tubular y extremos cortados en diagonal.",
+      "id": "comida-03",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿De qué fruto se obtiene normalmente el aceite de oliva?",
+      "opciones": [
+        "Limón",
+        "Uva",
+        "Aceituna",
+        "Nuez"
+      ],
+      "correcta": 2,
+      "explicacion": "El aceite de oliva se extrae de las aceitunas.",
+      "id": "comida-04",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Cuál de estos alimentos es una legumbre?",
+      "opciones": [
+        "Lenteja",
+        "Manzana",
+        "Arroz",
+        "Lechuga"
+      ],
+      "correcta": 0,
+      "explicacion": "Las lentejas pertenecen al grupo de las legumbres.",
+      "id": "comida-05",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Qué cereal se usa habitualmente para hacer risotto?",
+      "opciones": [
+        "Avena",
+        "Arroz",
+        "Centeno",
+        "Maíz"
+      ],
+      "correcta": 1,
+      "explicacion": "El risotto es una preparación de arroz.",
+      "id": "comida-06",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Qué ingrediente da su sabor principal al chocolate?",
+      "opciones": [
+        "Canela",
+        "Vainilla",
+        "Cacao",
+        "Café"
+      ],
+      "correcta": 2,
+      "explicacion": "El cacao es el ingrediente característico del chocolate.",
+      "id": "comida-07",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Qué alimento se obtiene al fermentar leche con bacterias específicas?",
+      "opciones": [
+        "Aceite",
+        "Pan",
+        "Yogur",
+        "Pasta"
+      ],
+      "correcta": 2,
+      "explicacion": "El yogur se elabora mediante fermentación de la leche.",
+      "id": "comida-08",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Qué se utiliza habitualmente para que suba una masa de pan?",
+      "opciones": [
+        "Sal",
+        "Vinagre",
+        "Levadura",
+        "Aceite"
+      ],
+      "correcta": 2,
+      "explicacion": "La levadura produce gas durante la fermentación de la masa.",
+      "id": "comida-09",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Cuál de estos alimentos procede de las abejas?",
+      "opciones": [
+        "Mantequilla",
+        "Queso",
+        "Yogur",
+        "Miel"
+      ],
+      "correcta": 3,
+      "explicacion": "Las abejas producen miel a partir del néctar.",
+      "id": "comida-10",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Qué ingrediente es básico en una tortilla de patatas?",
+      "opciones": [
+        "Arroz",
+        "Harina",
+        "Pasta",
+        "Huevo"
+      ],
+      "correcta": 3,
+      "explicacion": "El huevo une las patatas al cuajarse.",
+      "id": "comida-11",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Qué fruta se utiliza en una limonada tradicional?",
+      "opciones": [
+        "Melocotón",
+        "Naranja",
+        "Pera",
+        "Limón"
+      ],
+      "correcta": 3,
+      "explicacion": "El zumo de limón es la base de la limonada.",
+      "id": "comida-12",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Cuál de estos alimentos es un fruto seco?",
+      "opciones": [
+        "Almendra",
+        "Patata",
+        "Zanahoria",
+        "Calabacín"
+      ],
+      "correcta": 0,
+      "explicacion": "La almendra se consume como fruto seco.",
+      "id": "comida-13",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Qué verdura suele dar color naranja a una crema de zanahoria?",
+      "opciones": [
+        "Zanahoria",
+        "Puerro",
+        "Coliflor",
+        "Espinaca"
+      ],
+      "correcta": 0,
+      "explicacion": "La zanahoria aporta el color naranja de esa crema.",
+      "id": "comida-14",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Qué utensilio se usa para escurrir pasta?",
+      "opciones": [
+        "Batidor",
+        "Rallador",
+        "Rodillo",
+        "Colador"
+      ],
+      "correcta": 3,
+      "explicacion": "El colador permite separar la pasta del agua de cocción.",
+      "id": "comida-15",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Qué ingrediente es la base del hummus tradicional?",
+      "opciones": [
+        "Patata",
+        "Garbanzos",
+        "Arroz",
+        "Manzana"
+      ],
+      "correcta": 1,
+      "explicacion": "El hummus tradicional se prepara principalmente con garbanzos.",
+      "id": "comida-16",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿De qué planta se obtienen las palomitas?",
+      "opciones": [
+        "Trigo",
+        "Maíz",
+        "Arroz",
+        "Avena"
+      ],
+      "correcta": 1,
+      "explicacion": "Las palomitas se elaboran con una variedad de maíz.",
+      "id": "comida-17",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Qué alimento se elabora cuajando leche?",
+      "opciones": [
+        "Pan",
+        "Aceite",
+        "Mermelada",
+        "Queso"
+      ],
+      "correcta": 3,
+      "explicacion": "La cuajada de la leche es la base para elaborar queso.",
+      "id": "comida-18",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Qué ingrediente es típico de una ensalada caprese?",
+      "opciones": [
+        "Atún",
+        "Patata",
+        "Mozzarella",
+        "Lentejas"
+      ],
+      "correcta": 2,
+      "explicacion": "La caprese combina tomate, mozzarella y albahaca.",
+      "id": "comida-19",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Qué hierba da su sabor característico al pesto genovés?",
+      "opciones": [
+        "Eneldo",
+        "Albahaca",
+        "Menta",
+        "Romero"
+      ],
+      "correcta": 1,
+      "explicacion": "La albahaca es el ingrediente característico del pesto genovés.",
+      "id": "comida-20",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Qué técnica cocina alimentos sumergiéndolos en aceite caliente?",
+      "opciones": [
+        "Hervir",
+        "Freír",
+        "Cocer al vapor",
+        "Congelar"
+      ],
+      "correcta": 1,
+      "explicacion": "Freír consiste en cocinar en grasa o aceite caliente.",
+      "id": "comida-21",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Qué técnica cocina con el vapor del agua?",
+      "opciones": [
+        "Saltear",
+        "Cocer al vapor",
+        "Freír",
+        "Asar"
+      ],
+      "correcta": 1,
+      "explicacion": "El vapor transmite el calor al alimento.",
+      "id": "comida-22",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿De qué cereal se hacen habitualmente los copos de avena?",
+      "opciones": [
+        "Arroz",
+        "Centeno",
+        "Avena",
+        "Maíz"
+      ],
+      "correcta": 2,
+      "explicacion": "Los copos de avena proceden de los granos de avena.",
+      "id": "comida-23",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Qué ingrediente es la base del tofu?",
+      "opciones": [
+        "Patata",
+        "Soja",
+        "Trigo",
+        "Arroz"
+      ],
+      "correcta": 1,
+      "explicacion": "El tofu se elabora a partir de soja.",
+      "id": "comida-24",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Qué salsa se prepara tradicionalmente con huevo y aceite emulsionados?",
+      "opciones": [
+        "Mayonesa",
+        "Salsa de tomate",
+        "Pesto",
+        "Salsa de soja"
+      ],
+      "correcta": 0,
+      "explicacion": "La mayonesa es una emulsión basada en huevo y aceite.",
+      "id": "comida-25",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Qué líquido se obtiene al exprimir naranjas?",
+      "opciones": [
+        "Caldo",
+        "Leche",
+        "Vinagre",
+        "Zumo de naranja"
+      ],
+      "correcta": 3,
+      "explicacion": "Al exprimir las naranjas se obtiene su zumo.",
+      "id": "comida-26",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Qué ingrediente se utiliza para preparar una infusión de té?",
+      "opciones": [
+        "Lentejas",
+        "Harina",
+        "Hojas de té",
+        "Granos de cacao"
+      ],
+      "correcta": 2,
+      "explicacion": "La infusión se obtiene de las hojas de la planta del té.",
+      "id": "comida-27",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Qué utensilio se utiliza para extender una masa?",
+      "opciones": [
+        "Rallador",
+        "Rodillo",
+        "Colador",
+        "Sacacorchos"
+      ],
+      "correcta": 1,
+      "explicacion": "El rodillo sirve para aplanar y extender masas.",
+      "id": "comida-28",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Qué fruto se utiliza en el gazpacho rojo tradicional como base principal?",
+      "opciones": [
+        "Tomate",
+        "Plátano",
+        "Pera",
+        "Coco"
+      ],
+      "correcta": 0,
+      "explicacion": "El tomate es la base del gazpacho rojo tradicional.",
+      "id": "comida-29",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Qué ingrediente es básico en un merengue?",
+      "opciones": [
+        "Patata",
+        "Arroz",
+        "Queso",
+        "Clara de huevo"
+      ],
+      "correcta": 3,
+      "explicacion": "El merengue se prepara batiendo claras con azúcar.",
+      "id": "comida-30",
+      "dificultad": "dificil"
+    }
+  ]
+}
+;
+  const ids = new Set();
+  for (const categoria of ['deportes', 'comida']) {
+    if (!Array.isArray(datos[categoria])) throw new Error('Falta ' + categoria);
+    for (const p of datos[categoria]) {
+      if (!p.id || ids.has(p.id) || typeof p.pregunta !== 'string' ||
+          !Array.isArray(p.opciones) || p.opciones.length !== 4 ||
+          !p.opciones.every(o => typeof o === 'string') ||
+          new Set(p.opciones).size !== 4 ||
+          !Number.isInteger(p.correcta) || p.correcta < 0 || p.correcta > 3 ||
+          !Object.hasOwn(puntosBase, p.dificultad) ||
+          typeof p.explicacion !== 'string') {
+        throw new Error('Pregunta mal formada: ' + (p.id || categoria));
+      }
+      ids.add(p.id);
+    }
+  }
+  banco = datos;
+}
+
+function elegirPreguntas(categoria, cantidad) {
+  const niveles = mezclar(['facil', 'media', 'dificil']);
+  const elegidas = [];
+  niveles.forEach((nivel, i) => {
+    const numero = Math.floor(cantidad / 3) + (i < cantidad % 3 ? 1 : 0);
+    const disponibles = banco[categoria].filter(p => p.dificultad === nivel);
+    if (disponibles.length < numero) {
+      throw new Error('Faltan preguntas de dificultad ' + nivel);
+    }
+    elegidas.push(...mezclar(disponibles).slice(0, numero));
+  });
+  return mezclar(elegidas);
+}
+
+function mostrarPantalla(id) {
+  document.querySelectorAll('.screen').forEach(p => p.classList.add('hidden'));
+  porId(id).classList.remove('hidden');
+}
+
+async function empezar(categoria) {
+  if (cargando || !partida.terminada) return;
+  cargando = true;
+  const botones = [...document.querySelectorAll('.btn-category')];
+  botones.forEach(b => b.disabled = true);
+  porId('load-message').textContent = 'Cargando preguntas...';
+  try {
+    await cargarPreguntas();
+    const total = Number(porId('quiz-length').value);
+    if (![10, 15, 20].includes(total)) throw new Error('Tamaño de test no válido');
+    const preguntas = elegirPreguntas(categoria, total);
+    clearInterval(intervalo);
+    Object.assign(partida, {
+      nombre: porId('player-name').value.trim().slice(0, 30) || 'Jugador',
+      categoria, total, preguntas, indice: 0, puntos: 0, aciertos: 0,
+      fallos: 0, saltadas: 0, racha: 0, mejorRacha: 0,
+      resuelta: false, terminada: false, respuestas: []
+    });
+    fin = Date.now() + 5 * 60 * 1000;
+    porId('display-player-name').textContent = partida.nombre;
+    porId('current-score').textContent = '0';
+    porId('streak').textContent = 'Racha: 0';
+    porId('load-message').textContent = '';
+    window.QuizExtras?.iniciar({
+      estado: partida,
+      estaActiva: () => !partida.terminada && Date.now() < fin,
+      pregunta: () => partida.preguntas[partida.indice],
+      sumarTiempo(segundos) { fin += segundos * 1000; actualizarReloj(); },
+      saltar() { resolver(null, true); }
+    });
+    mostrarPantalla('quiz-screen');
+    cargarPregunta();
+    actualizarReloj();
+    intervalo = setInterval(actualizarReloj, 250);
+  } catch (error) {
+    porId('load-message').textContent =
+      'No se pudo empezar. Abre con Live Server y revisa preguntas.json. ' + error.message;
+  } finally {
+    cargando = false;
+    botones.forEach(b => b.disabled = false);
+  }
+}
+
+function segundosRestantes() { return Math.max(0, Math.ceil((fin - Date.now()) / 1000)); }
+function actualizarReloj() {
+  if (partida.terminada) return;
+  const segundos = segundosRestantes();
+  porId('timer').textContent = Math.floor(segundos / 60) + ':' +
+    String(segundos % 60).padStart(2, '0');
+  porId('timer').classList.toggle('time-critical', segundos < 15);
+  if (segundos === 0) terminar('tiempo');
+}
+
+function cargarPregunta() {
+  if (partida.indice >= partida.total) return terminar('completado');
+  const p = partida.preguntas[partida.indice];
+  partida.resuelta = false;
+  partida.inicioPregunta = Date.now();
+  porId('question-text').textContent = p.pregunta;
+  porId('question-number').textContent = (partida.indice + 1) + ' / ' + partida.total;
+  porId('difficulty-label').textContent = p.dificultad + ' · ' + puntosBase[p.dificultad] + ' puntos';
+  porId('category-label').textContent = partida.categoria;
+  porId('progress-bar').style.width = (100 * partida.indice / partida.total) + '%';
+  porId('answer-explanation').textContent = '';
+  porId('next-btn').classList.add('hidden');
+  porId('options-container').replaceChildren();
+  p.opciones.forEach((texto, indice) => {
+    const boton = document.createElement('button');
+    boton.type = 'button';
+    boton.className = 'option-btn';
+    boton.textContent = texto;
+    boton.addEventListener('click', () => resolver(indice));
+    porId('options-container').appendChild(boton);
+  });
+  window.QuizExtras?.actualizar();
+}
+
+function resolver(indice, saltada = false) {
+  if (partida.resuelta || partida.terminada) return;
+  if (Date.now() >= fin) return terminar('tiempo');
+  partida.resuelta = true;
+  const p = partida.preguntas[partida.indice];
+  const correcta = !saltada && indice === p.correcta;
+  let ganados = 0;
+  if (correcta) {
+    partida.aciertos++;
+    partida.racha++;
+    partida.mejorRacha = Math.max(partida.mejorRacha, partida.racha);
+    const rapidez = Math.max(0, 50 - Math.floor((Date.now() - partida.inicioPregunta) / 1000));
+    ganados = puntosBase[p.dificultad] + rapidez + (partida.racha >= 3 ? 25 : 0);
+    partida.puntos += ganados;
+  } else {
+    partida.racha = 0;
+    if (saltada) partida.saltadas++; else partida.fallos++;
+  }
+  partida.respuestas.push({ pregunta: p, elegida: indice,
+    resultado: saltada ? 'Saltada' : correcta ? 'Correcta' : 'Incorrecta', puntos: ganados });
+  [...porId('options-container').children].forEach((boton, i) => {
+    boton.disabled = true;
+    if (i === p.correcta) boton.classList.add('correct');
+    else if (i === indice) boton.classList.add('incorrect');
+  });
+  porId('current-score').textContent = partida.puntos;
+  porId('streak').textContent = 'Racha: ' + partida.racha;
+  porId('answer-explanation').textContent =
+    (saltada ? 'Pregunta saltada. ' : correcta ? '¡Correcto! +' + ganados + ' puntos. ' : 'Incorrecto. ') + p.explicacion;
+  porId('next-btn').classList.remove('hidden');
+  porId('next-btn').textContent = partida.indice + 1 === partida.total ? 'Ver resultados' : 'Siguiente pregunta';
+  window.QuizExtras?.actualizar();
+}
+
+function siguiente() {
+  if (!partida.resuelta || partida.terminada) return;
+  if (Date.now() >= fin) return terminar('tiempo');
+  partida.indice++;
+  cargarPregunta();
+}
+
+function terminar(motivo) {
+  if (partida.terminada) return;
+  partida.terminada = true;
+  clearInterval(intervalo);
+  if (motivo === 'tiempo' && !partida.resuelta && partida.preguntas[partida.indice]) {
+    partida.fallos++;
+    partida.respuestas.push({ pregunta: partida.preguntas[partida.indice],
+      elegida: null, resultado: 'Sin tiempo', puntos: 0 });
+  }
+  const pendientes = partida.total - partida.respuestas.length;
+  const maximo = partida.preguntas.reduce((s,p) => s + puntosBase[p.dificultad] + 50, 0) +
+    Math.max(0, partida.total - 2) * 25;
+  porId('final-player-name').textContent = partida.nombre;
+  porId('final-score').textContent = partida.puntos;
+  porId('max-score').textContent = 'Máximo teórico de esta partida: ' + maximo;
+  porId('correct-count').textContent = partida.aciertos + '/' + partida.total;
+  porId('incorrect-count').textContent = partida.fallos;
+  porId('skip-count').textContent = partida.saltadas;
+  porId('pending-count').textContent = pendientes;
+  porId('best-streak').textContent = partida.mejorRacha;
+  porId('accuracy').textContent = Math.round(100 * partida.aciertos / partida.total) + '%';
+  porId('end-reason').textContent = motivo === 'tiempo' ? 'Se ha acabado el tiempo.' : 'Test terminado.';
+  porId('answers-list').replaceChildren();
+  partida.respuestas.forEach(r => {
+    const li = document.createElement('li');
+    li.textContent = r.pregunta.pregunta + ' — ' + r.resultado +
+      '. Respuesta correcta: ' + r.pregunta.opciones[r.pregunta.correcta] +
+      '. Puntos: ' + r.puntos;
+    porId('answers-list').appendChild(li);
+  });
+  porId('progress-bar').style.width = '100%';
+  const guardado = window.QuizExtras?.guardarResultado(partida);
+  porId('record-message').textContent = guardado?.record ?
+    '¡Nuevo récord en ' + partida.categoria + ' para tests de ' + partida.total + ' preguntas!' : '';
+  mostrarPantalla('results-screen');
+}
+
+function volver(salir = false) {
+  clearInterval(intervalo);
+  partida.terminada = true;
+  if (salir) porId('player-name').value = '';
+  window.QuizExtras?.mostrarRanking();
+  mostrarPantalla('start-screen');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.btn-category').forEach(b =>
+    b.addEventListener('click', () => empezar(b.dataset.category)));
+  porId('next-btn').addEventListener('click', siguiente);
+  porId('restart-btn').addEventListener('click', () => volver());
+  porId('exit-btn').addEventListener('click', () => volver(true));
+});
+
+</script>
+</body>
+</html>
