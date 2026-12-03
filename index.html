@@ -8,72 +8,46 @@
 </head>
 <body>
   <main id="app-container">
+    <!-- PANTALLA 1: INICIO -->
     <section id="start-screen" class="screen">
-      <h1>QUIZ GAME</h1>
-      <label for="player-name">Tu nombre</label>
-      <input type="text" id="player-name" maxlength="30" placeholder="Tu nombre..." autocomplete="off">
-      <label for="quiz-length">Preguntas del test</label>
-      <select id="quiz-length">
-        <option value="10">10 preguntas</option>
-        <option value="15">15 preguntas</option>
-        <option value="20">20 preguntas</option>
-      </select>
-      <p class="subtitle">Elige una categoría para empezar</p>
-      <div class="category-buttons">
-        <button type="button" class="btn btn-category" data-category="comida">Comida</button>
-        <button type="button" class="btn btn-category" data-category="deportes">Deportes</button>
+      <h1>Quiz Game</h1>
+      <p class="subtitle">Introduce tu nombre y elige categoría:</p>
+      <div class="input-group">
+        <input type="text" id="player-name" placeholder="Tu nombre..." autocomplete="off" required>
       </div>
-      <p class="records">Récord Comida: <span id="record-comida">—</span>
-        &nbsp; Récord Deportes: <span id="record-deportes">—</span></p>
-      <p id="load-message" role="status"></p>
-      <details class="rules">
-        <summary>Cómo se juega</summary>
-        <p>Esta versión está en preparación. El equipo activará las reglas definitivas al integrar la partida.</p>
-      </details>
+      <div class="category-buttons">
+        <button type="button" class="btn btn-category" data-category="deportes">Categoría A (Deportes)</button>
+        <button type="button" class="btn btn-category" data-category="comida">Categoría B (Comida)</button>
+      </div>
     </section>
+
+    <!-- PANTALLA 2: JUEGO -->
     <section id="quiz-screen" class="screen hidden">
       <header class="quiz-header">
-        <span id="difficulty-label">Pregunta</span>
-        <div class="timer-box"><strong id="timer">5:00</strong>
-          <span><strong id="current-score">0</strong> puntos</span></div>
-        <span id="question-number">1 / 10</span>
+        <span>Jugador: <strong id="display-player-name">-</strong></span>
+        <span>Tiempo: <strong id="timer">15</strong>s</span>
+        <span>Puntos: <strong id="current-score">0</strong></span>
       </header>
-      <p class="player-line">Jugador: <strong id="display-player-name">—</strong>
-        <span id="streak">Racha: 0</span></p>
-      <div class="progress-bar-container"><div id="progress-bar" class="progress-bar"></div></div>
-      <div class="play-grid">
-        <div class="question-container"><h2 id="question-text">Preparando pregunta...</h2>
-          <span id="category-label"></span></div>
-        <div id="options-container" class="options-grid"></div>
+      <div class="progress-bar-container">
+        <div id="progress-bar" class="progress-bar"></div>
       </div>
-      <p id="answer-explanation" aria-live="polite"></p>
-      <div class="help-buttons">
-        <button type="button" class="btn btn-secondary" id="help-half" disabled>50/50</button>
-        <button type="button" class="btn btn-secondary" id="help-time" disabled>+15 s</button>
-        <button type="button" class="btn btn-secondary" id="help-skip" disabled>Saltar</button>
+      <div class="question-container">
+        <span id="question-number">Pregunta 1</span>
+        <h2 id="question-text">Cargando pregunta...</h2>
       </div>
-      <button type="button" id="next-btn" class="btn btn-primary hidden">Siguiente pregunta</button>
+      <div id="options-container" class="options-grid"></div>
+      <button id="next-btn" class="btn btn-secondary hidden">Siguiente Pregunta →</button>
     </section>
+
+    <!-- PANTALLA 3: RESULTADOS -->
     <section id="results-screen" class="screen hidden">
-      <h2>Puntuación final</h2>
-      <p>¡Bien jugado, <span id="final-player-name"></span>!</p>
-      <p id="end-reason"></p>
-      <p class="score-big"><span id="final-score">0</span> puntos</p>
-      <p id="max-score"></p>
-      <p id="record-message" role="status"></p>
-      <div class="result-stats">
-        <p><strong id="correct-count">0</strong><span>aciertos</span></p>
-        <p><strong id="best-streak">0</strong><span>mejor racha</span></p>
-        <p><strong id="accuracy">0%</strong><span>aciertos del test</span></p>
-      </div>
-      <p>Fallos: <span id="incorrect-count">0</span> · Saltadas: <span id="skip-count">0</span>
-        · Sin responder: <span id="pending-count">0</span></p>
-      <details><summary>Ver mis respuestas</summary><ol id="answers-list"></ol></details>
-      <details><summary>Ranking Top 5 de este test</summary><ol id="ranking-list"></ol></details>
-      <p id="ranking-warning" role="status"></p>
+      <h2>¡Partida Finalizada!</h2>
+      <p>Jugador: <span id="final-player-name"></span></p>
+      <p>Puntuación Final: <span id="final-score">0</span></p>
+      <p>Correctas: <strong id="correct-count">0</strong> | Incorrectas: <strong id="incorrect-count">0</strong></p>
       <div class="results-actions">
-        <button type="button" id="restart-btn" class="btn btn-primary">Volver a jugar</button>
-        <button type="button" id="exit-btn" class="btn btn-outline">Salir</button>
+        <button id="restart-btn" class="btn btn-primary">Volver a Jugar</button>
+        <button id="exit-btn" class="btn btn-outline">Salir</button>
       </div>
     </section>
   </main>
