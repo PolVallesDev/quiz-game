@@ -586,6 +586,201 @@
       "explicacion": "El colador permite separar la pasta del agua de cocción.",
       "id": "comida-15",
       "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Qué ingrediente es la base del hummus tradicional?",
+      "opciones": [
+        "Patata",
+        "Garbanzos",
+        "Arroz",
+        "Manzana"
+      ],
+      "correcta": 1,
+      "explicacion": "El hummus tradicional se prepara principalmente con garbanzos.",
+      "id": "comida-16",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿De qué planta se obtienen las palomitas?",
+      "opciones": [
+        "Trigo",
+        "Maíz",
+        "Arroz",
+        "Avena"
+      ],
+      "correcta": 1,
+      "explicacion": "Las palomitas se elaboran con una variedad de maíz.",
+      "id": "comida-17",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Qué alimento se elabora cuajando leche?",
+      "opciones": [
+        "Pan",
+        "Aceite",
+        "Mermelada",
+        "Queso"
+      ],
+      "correcta": 3,
+      "explicacion": "La cuajada de la leche es la base para elaborar queso.",
+      "id": "comida-18",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Qué ingrediente es típico de una ensalada caprese?",
+      "opciones": [
+        "Atún",
+        "Patata",
+        "Mozzarella",
+        "Lentejas"
+      ],
+      "correcta": 2,
+      "explicacion": "La caprese combina tomate, mozzarella y albahaca.",
+      "id": "comida-19",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Qué hierba da su sabor característico al pesto genovés?",
+      "opciones": [
+        "Eneldo",
+        "Albahaca",
+        "Menta",
+        "Romero"
+      ],
+      "correcta": 1,
+      "explicacion": "La albahaca es el ingrediente característico del pesto genovés.",
+      "id": "comida-20",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Qué técnica cocina alimentos sumergiéndolos en aceite caliente?",
+      "opciones": [
+        "Hervir",
+        "Freír",
+        "Cocer al vapor",
+        "Congelar"
+      ],
+      "correcta": 1,
+      "explicacion": "Freír consiste en cocinar en grasa o aceite caliente.",
+      "id": "comida-21",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Qué técnica cocina con el vapor del agua?",
+      "opciones": [
+        "Saltear",
+        "Cocer al vapor",
+        "Freír",
+        "Asar"
+      ],
+      "correcta": 1,
+      "explicacion": "El vapor transmite el calor al alimento.",
+      "id": "comida-22",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿De qué cereal se hacen habitualmente los copos de avena?",
+      "opciones": [
+        "Arroz",
+        "Centeno",
+        "Avena",
+        "Maíz"
+      ],
+      "correcta": 2,
+      "explicacion": "Los copos de avena proceden de los granos de avena.",
+      "id": "comida-23",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Qué ingrediente es la base del tofu?",
+      "opciones": [
+        "Patata",
+        "Soja",
+        "Trigo",
+        "Arroz"
+      ],
+      "correcta": 1,
+      "explicacion": "El tofu se elabora a partir de soja.",
+      "id": "comida-24",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Qué salsa se prepara tradicionalmente con huevo y aceite emulsionados?",
+      "opciones": [
+        "Mayonesa",
+        "Salsa de tomate",
+        "Pesto",
+        "Salsa de soja"
+      ],
+      "correcta": 0,
+      "explicacion": "La mayonesa es una emulsión basada en huevo y aceite.",
+      "id": "comida-25",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Qué líquido se obtiene al exprimir naranjas?",
+      "opciones": [
+        "Caldo",
+        "Leche",
+        "Vinagre",
+        "Zumo de naranja"
+      ],
+      "correcta": 3,
+      "explicacion": "Al exprimir las naranjas se obtiene su zumo.",
+      "id": "comida-26",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Qué ingrediente se utiliza para preparar una infusión de té?",
+      "opciones": [
+        "Lentejas",
+        "Harina",
+        "Hojas de té",
+        "Granos de cacao"
+      ],
+      "correcta": 2,
+      "explicacion": "La infusión se obtiene de las hojas de la planta del té.",
+      "id": "comida-27",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Qué utensilio se utiliza para extender una masa?",
+      "opciones": [
+        "Rallador",
+        "Rodillo",
+        "Colador",
+        "Sacacorchos"
+      ],
+      "correcta": 1,
+      "explicacion": "El rodillo sirve para aplanar y extender masas.",
+      "id": "comida-28",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Qué fruto se utiliza en el gazpacho rojo tradicional como base principal?",
+      "opciones": [
+        "Tomate",
+        "Plátano",
+        "Pera",
+        "Coco"
+      ],
+      "correcta": 0,
+      "explicacion": "El tomate es la base del gazpacho rojo tradicional.",
+      "id": "comida-29",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Qué ingrediente es básico en un merengue?",
+      "opciones": [
+        "Patata",
+        "Arroz",
+        "Queso",
+        "Clara de huevo"
+      ],
+      "correcta": 3,
+      "explicacion": "El merengue se prepara batiendo claras con azúcar.",
+      "id": "comida-30",
+      "dificultad": "dificil"
     }
   ]
 }
