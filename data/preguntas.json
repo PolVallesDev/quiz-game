@@ -194,6 +194,201 @@
       "explicacion": "En voleibol de sala juegan seis jugadores por equipo.",
       "id": "deportes-15",
       "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Qué jugador de fútbol puede usar las manos dentro de su propia área?",
+      "opciones": [
+        "Centrocampista",
+        "Delantero",
+        "Portero",
+        "Defensa"
+      ],
+      "correcta": 2,
+      "explicacion": "El portero puede usar las manos dentro de su propia área.",
+      "id": "deportes-16",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Qué separa las dos mitades de una pista de tenis?",
+      "opciones": [
+        "Una red",
+        "Una pared",
+        "Un aro",
+        "Una portería"
+      ],
+      "correcta": 0,
+      "explicacion": "Una red divide la pista en dos mitades.",
+      "id": "deportes-17",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Dónde se disputa habitualmente un combate de boxeo?",
+      "opciones": [
+        "En una piscina",
+        "En un velódromo",
+        "En una pista de hielo",
+        "En un ring"
+      ],
+      "correcta": 3,
+      "explicacion": "El espacio de combate del boxeo se llama ring.",
+      "id": "deportes-18",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Sobre qué superficie se practica el esquí alpino?",
+      "opciones": [
+        "Asfalto",
+        "Hierba",
+        "Arena",
+        "Nieve"
+      ],
+      "correcta": 3,
+      "explicacion": "El esquí alpino se practica sobre nieve.",
+      "id": "deportes-19",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Qué deporte utiliza un disco llamado puck?",
+      "opciones": [
+        "Fútbol",
+        "Hockey sobre hielo",
+        "Tenis",
+        "Voleibol"
+      ],
+      "correcta": 1,
+      "explicacion": "En hockey sobre hielo se golpea un disco o puck.",
+      "id": "deportes-20",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Qué distancia oficial tiene un maratón?",
+      "opciones": [
+        "10 km",
+        "21,0975 km",
+        "42,195 km",
+        "50 km"
+      ],
+      "correcta": 2,
+      "explicacion": "La distancia del maratón es de 42 kilómetros y 195 metros.",
+      "id": "deportes-21",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Qué tres disciplinas forman un triatlón?",
+      "opciones": [
+        "Tenis, golf y remo",
+        "Fútbol, baloncesto y voleibol",
+        "Esquí, salto y patinaje",
+        "Natación, ciclismo y carrera"
+      ],
+      "correcta": 3,
+      "explicacion": "El triatlón combina natación, ciclismo y carrera a pie.",
+      "id": "deportes-22",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Qué forma tiene un balón de rugby?",
+      "opciones": [
+        "Plana",
+        "Cilíndrica",
+        "Ovalada",
+        "Cúbica"
+      ],
+      "correcta": 2,
+      "explicacion": "El balón de rugby es ovalado.",
+      "id": "deportes-23",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿A qué distancia de la portería está el punto de penalti en fútbol?",
+      "opciones": [
+        "15 metros",
+        "7 metros",
+        "9 metros",
+        "11 metros"
+      ],
+      "correcta": 3,
+      "explicacion": "El punto de penalti se sitúa a once metros de la línea de gol.",
+      "id": "deportes-24",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Con qué se golpea la pelota en béisbol?",
+      "opciones": [
+        "Raqueta",
+        "Bate",
+        "Pala de remo",
+        "Guante de boxeo"
+      ],
+      "correcta": 1,
+      "explicacion": "El bateador utiliza un bate.",
+      "id": "deportes-25",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Cuántos jugadores de balonmano por equipo hay en la pista, incluido el portero?",
+      "opciones": [
+        "6",
+        "7",
+        "11",
+        "5"
+      ],
+      "correcta": 1,
+      "explicacion": "En balonmano juegan siete, incluido el portero.",
+      "id": "deportes-26",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Cuánto mide una vuelta por la calle interior de una pista estándar al aire libre de atletismo?",
+      "opciones": [
+        "400 metros",
+        "800 metros",
+        "100 metros",
+        "200 metros"
+      ],
+      "correcta": 0,
+      "explicacion": "Una vuelta a una pista estándar de atletismo mide cuatrocientos metros por su calle interior.",
+      "id": "deportes-27",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Cuántos puntos vale un tiro libre acertado en baloncesto?",
+      "opciones": [
+        "4",
+        "1",
+        "2",
+        "3"
+      ],
+      "correcta": 1,
+      "explicacion": "Cada tiro libre acertado vale un punto.",
+      "id": "deportes-28",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Qué prueba de atletismo consiste en superar un listón con ayuda de una pértiga?",
+      "opciones": [
+        "Salto con pértiga",
+        "Lanzamiento de peso",
+        "Salto de longitud",
+        "Carrera de vallas"
+      ],
+      "correcta": 0,
+      "explicacion": "La pértiga sirve para impulsarse por encima del listón.",
+      "id": "deportes-29",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Qué deporte se practica con florete, espada o sable?",
+      "opciones": [
+        "Tiro con arco",
+        "Golf",
+        "Remo",
+        "Esgrima"
+      ],
+      "correcta": 3,
+      "explicacion": "Estas son las tres armas de la esgrima.",
+      "id": "deportes-30",
+      "dificultad": "dificil"
     }
   ],
   "comida": [
