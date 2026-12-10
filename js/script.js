@@ -47,6 +47,19 @@ const BANCO_PREGUNTAS = {
 
 const PUNTOS_POR_ACIERTO = 10;
 
+/** Mezcla las preguntas sin modificar el banco original. */
+function mezclarPreguntas(preguntas) {
+  const mezcladas = [...preguntas];
+
+  for (let i = mezcladas.length - 1; i > 0; i--) {
+    const indiceAleatorio = Math.floor(Math.random() * (i + 1));
+    [mezcladas[i], mezcladas[indiceAleatorio]] =
+      [mezcladas[indiceAleatorio], mezcladas[i]];
+  }
+
+  return mezcladas;
+}
+
 // ==========================================
 // 2. ESTADO GLOBAL DE LA APLICACIÓN
 // ==========================================
@@ -121,7 +134,8 @@ function iniciarJuego(claveCategoria) {
   const nombreInput = DOM.inputNombre ? DOM.inputNombre.value.trim() : "";
   estadoJuego.nombreJugador = nombreInput !== "" ? nombreInput : "Jugador";
   estadoJuego.categoriaActual = claveCategoria;
-  estadoJuego.preguntas = [...BANCO_PREGUNTAS[claveCategoria]];
+  // En cada partida cambia el orden sin repetir preguntas.
+  estadoJuego.preguntas = mezclarPreguntas(BANCO_PREGUNTAS[claveCategoria]);
   estadoJuego.indicePreguntaActual = 0;
   estadoJuego.puntuacion = 0;
   estadoJuego.respuestasCorrectas = 0;
