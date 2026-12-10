@@ -1,0 +1,786 @@
+{
+  "deportes": [
+    {
+      "pregunta": "¿Cuántos jugadores tiene un equipo de fútbol en el campo?",
+      "opciones": [
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "correcta": 2,
+      "explicacion": "Un equipo de fútbol juega con once jugadores, incluido el portero.",
+      "id": "deportes-01",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Cuántos minutos dura un partido NBA sin prórrogas?",
+      "opciones": [
+        "48",
+        "60",
+        "50",
+        "40"
+      ],
+      "correcta": 0,
+      "explicacion": "Se disputan cuatro cuartos de doce minutos.",
+      "id": "deportes-02",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Quién ganó el Mundial de fútbol de 2022?",
+      "opciones": [
+        "Argentina",
+        "España",
+        "Francia",
+        "Brasil"
+      ],
+      "correcta": 0,
+      "explicacion": "Argentina ganó la final a Francia en la tanda de penaltis.",
+      "id": "deportes-03",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Con qué se golpea la pelota en tenis?",
+      "opciones": [
+        "Mano",
+        "Bate",
+        "Raqueta",
+        "Palo"
+      ],
+      "correcta": 2,
+      "explicacion": "En tenis se utiliza una raqueta.",
+      "id": "deportes-04",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Cuántos aros tiene el símbolo olímpico?",
+      "opciones": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "correcta": 2,
+      "explicacion": "El símbolo olímpico contiene cinco aros entrelazados.",
+      "id": "deportes-05",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿En qué deporte se utiliza un volante?",
+      "opciones": [
+        "Fútbol",
+        "Natación",
+        "Baloncesto",
+        "Bádminton"
+      ],
+      "correcta": 3,
+      "explicacion": "El volante sustituye a la pelota en bádminton.",
+      "id": "deportes-06",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Cuántos jugadores por equipo hay en la pista de baloncesto?",
+      "opciones": [
+        "6",
+        "7",
+        "4",
+        "5"
+      ],
+      "correcta": 3,
+      "explicacion": "Cada equipo juega con cinco jugadores en la pista.",
+      "id": "deportes-07",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Qué estilo de natación comparte nombre con un insecto?",
+      "opciones": [
+        "Mariposa",
+        "Crol",
+        "Espalda",
+        "Braza"
+      ],
+      "correcta": 0,
+      "explicacion": "Mariposa es uno de los cuatro estilos de natación.",
+      "id": "deportes-08",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿En qué deporte se corre el Tour de Francia?",
+      "opciones": [
+        "Atletismo",
+        "Ciclismo",
+        "Motociclismo",
+        "Esquí"
+      ],
+      "correcta": 1,
+      "explicacion": "El Tour de Francia es una competición ciclista por etapas.",
+      "id": "deportes-09",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Qué pieza de ajedrez se mueve en forma de L?",
+      "opciones": [
+        "Alfil",
+        "Caballo",
+        "Reina",
+        "Torre"
+      ],
+      "correcta": 1,
+      "explicacion": "El caballo combina dos casillas en una dirección y una perpendicular.",
+      "id": "deportes-10",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Cuántos metros tiene una carrera de 100 metros?",
+      "opciones": [
+        "200",
+        "400",
+        "50",
+        "100"
+      ],
+      "correcta": 3,
+      "explicacion": "La distancia de esa prueba es de cien metros.",
+      "id": "deportes-11",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Qué deporte se practica en un tatami?",
+      "opciones": [
+        "Remo",
+        "Judo",
+        "Tenis",
+        "Golf"
+      ],
+      "correcta": 1,
+      "explicacion": "El tatami es la superficie utilizada en judo.",
+      "id": "deportes-12",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Qué objeto se introduce en el hoyo en golf?",
+      "opciones": [
+        "Disco",
+        "Pelota",
+        "Volante",
+        "Aro"
+      ],
+      "correcta": 1,
+      "explicacion": "El objetivo es introducir una pelota en los hoyos.",
+      "id": "deportes-13",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Cuál de estos deportes se practica en el agua?",
+      "opciones": [
+        "Balonmano",
+        "Waterpolo",
+        "Voleibol",
+        "Esgrima"
+      ],
+      "correcta": 1,
+      "explicacion": "El waterpolo se juega en una piscina.",
+      "id": "deportes-14",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Cuántos jugadores por equipo hay en pista en voleibol de sala?",
+      "opciones": [
+        "6",
+        "8",
+        "4",
+        "5"
+      ],
+      "correcta": 0,
+      "explicacion": "En voleibol de sala juegan seis jugadores por equipo.",
+      "id": "deportes-15",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Qué jugador de fútbol puede usar las manos dentro de su propia área?",
+      "opciones": [
+        "Centrocampista",
+        "Delantero",
+        "Portero",
+        "Defensa"
+      ],
+      "correcta": 2,
+      "explicacion": "El portero puede usar las manos dentro de su propia área.",
+      "id": "deportes-16",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Qué separa las dos mitades de una pista de tenis?",
+      "opciones": [
+        "Una red",
+        "Una pared",
+        "Un aro",
+        "Una portería"
+      ],
+      "correcta": 0,
+      "explicacion": "Una red divide la pista en dos mitades.",
+      "id": "deportes-17",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Dónde se disputa habitualmente un combate de boxeo?",
+      "opciones": [
+        "En una piscina",
+        "En un velódromo",
+        "En una pista de hielo",
+        "En un ring"
+      ],
+      "correcta": 3,
+      "explicacion": "El espacio de combate del boxeo se llama ring.",
+      "id": "deportes-18",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Sobre qué superficie se practica el esquí alpino?",
+      "opciones": [
+        "Asfalto",
+        "Hierba",
+        "Arena",
+        "Nieve"
+      ],
+      "correcta": 3,
+      "explicacion": "El esquí alpino se practica sobre nieve.",
+      "id": "deportes-19",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Qué deporte utiliza un disco llamado puck?",
+      "opciones": [
+        "Fútbol",
+        "Hockey sobre hielo",
+        "Tenis",
+        "Voleibol"
+      ],
+      "correcta": 1,
+      "explicacion": "En hockey sobre hielo se golpea un disco o puck.",
+      "id": "deportes-20",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Qué distancia oficial tiene un maratón?",
+      "opciones": [
+        "10 km",
+        "21,0975 km",
+        "42,195 km",
+        "50 km"
+      ],
+      "correcta": 2,
+      "explicacion": "La distancia del maratón es de 42 kilómetros y 195 metros.",
+      "id": "deportes-21",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Qué tres disciplinas forman un triatlón?",
+      "opciones": [
+        "Tenis, golf y remo",
+        "Fútbol, baloncesto y voleibol",
+        "Esquí, salto y patinaje",
+        "Natación, ciclismo y carrera"
+      ],
+      "correcta": 3,
+      "explicacion": "El triatlón combina natación, ciclismo y carrera a pie.",
+      "id": "deportes-22",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Qué forma tiene un balón de rugby?",
+      "opciones": [
+        "Plana",
+        "Cilíndrica",
+        "Ovalada",
+        "Cúbica"
+      ],
+      "correcta": 2,
+      "explicacion": "El balón de rugby es ovalado.",
+      "id": "deportes-23",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿A qué distancia de la portería está el punto de penalti en fútbol?",
+      "opciones": [
+        "15 metros",
+        "7 metros",
+        "9 metros",
+        "11 metros"
+      ],
+      "correcta": 3,
+      "explicacion": "El punto de penalti se sitúa a once metros de la línea de gol.",
+      "id": "deportes-24",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Con qué se golpea la pelota en béisbol?",
+      "opciones": [
+        "Raqueta",
+        "Bate",
+        "Pala de remo",
+        "Guante de boxeo"
+      ],
+      "correcta": 1,
+      "explicacion": "El bateador utiliza un bate.",
+      "id": "deportes-25",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Cuántos jugadores de balonmano por equipo hay en la pista, incluido el portero?",
+      "opciones": [
+        "6",
+        "7",
+        "11",
+        "5"
+      ],
+      "correcta": 1,
+      "explicacion": "En balonmano juegan siete, incluido el portero.",
+      "id": "deportes-26",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Cuánto mide una vuelta por la calle interior de una pista estándar al aire libre de atletismo?",
+      "opciones": [
+        "400 metros",
+        "800 metros",
+        "100 metros",
+        "200 metros"
+      ],
+      "correcta": 0,
+      "explicacion": "Una vuelta a una pista estándar de atletismo mide cuatrocientos metros por su calle interior.",
+      "id": "deportes-27",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Cuántos puntos vale un tiro libre acertado en baloncesto?",
+      "opciones": [
+        "4",
+        "1",
+        "2",
+        "3"
+      ],
+      "correcta": 1,
+      "explicacion": "Cada tiro libre acertado vale un punto.",
+      "id": "deportes-28",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Qué prueba de atletismo consiste en superar un listón con ayuda de una pértiga?",
+      "opciones": [
+        "Salto con pértiga",
+        "Lanzamiento de peso",
+        "Salto de longitud",
+        "Carrera de vallas"
+      ],
+      "correcta": 0,
+      "explicacion": "La pértiga sirve para impulsarse por encima del listón.",
+      "id": "deportes-29",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Qué deporte se practica con florete, espada o sable?",
+      "opciones": [
+        "Tiro con arco",
+        "Golf",
+        "Remo",
+        "Esgrima"
+      ],
+      "correcta": 3,
+      "explicacion": "Estas son las tres armas de la esgrima.",
+      "id": "deportes-30",
+      "dificultad": "dificil"
+    }
+  ],
+  "comida": [
+    {
+      "pregunta": "¿Cuál es el ingrediente principal del guacamole?",
+      "opciones": [
+        "Tomate",
+        "Aguacate",
+        "Pepino",
+        "Cebolla"
+      ],
+      "correcta": 1,
+      "explicacion": "El guacamole se prepara principalmente con aguacate.",
+      "id": "comida-01",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Con qué país se asocia tradicionalmente la pizza?",
+      "opciones": [
+        "Italia",
+        "España",
+        "Francia",
+        "Grecia"
+      ],
+      "correcta": 0,
+      "explicacion": "La pizza moderna está especialmente vinculada a Nápoles, Italia.",
+      "id": "comida-02",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Qué pasta tiene forma de tubo corto con corte inclinado?",
+      "opciones": [
+        "Penne",
+        "Farfalle",
+        "Spaghetti",
+        "Lasaña"
+      ],
+      "correcta": 0,
+      "explicacion": "Los penne tienen forma tubular y extremos cortados en diagonal.",
+      "id": "comida-03",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿De qué fruto se obtiene normalmente el aceite de oliva?",
+      "opciones": [
+        "Limón",
+        "Uva",
+        "Aceituna",
+        "Nuez"
+      ],
+      "correcta": 2,
+      "explicacion": "El aceite de oliva se extrae de las aceitunas.",
+      "id": "comida-04",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Cuál de estos alimentos es una legumbre?",
+      "opciones": [
+        "Lenteja",
+        "Manzana",
+        "Arroz",
+        "Lechuga"
+      ],
+      "correcta": 0,
+      "explicacion": "Las lentejas pertenecen al grupo de las legumbres.",
+      "id": "comida-05",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Qué cereal se usa habitualmente para hacer risotto?",
+      "opciones": [
+        "Avena",
+        "Arroz",
+        "Centeno",
+        "Maíz"
+      ],
+      "correcta": 1,
+      "explicacion": "El risotto es una preparación de arroz.",
+      "id": "comida-06",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Qué ingrediente da su sabor principal al chocolate?",
+      "opciones": [
+        "Canela",
+        "Vainilla",
+        "Cacao",
+        "Café"
+      ],
+      "correcta": 2,
+      "explicacion": "El cacao es el ingrediente característico del chocolate.",
+      "id": "comida-07",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Qué alimento se obtiene al fermentar leche con bacterias específicas?",
+      "opciones": [
+        "Aceite",
+        "Pan",
+        "Yogur",
+        "Pasta"
+      ],
+      "correcta": 2,
+      "explicacion": "El yogur se elabora mediante fermentación de la leche.",
+      "id": "comida-08",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Qué se utiliza habitualmente para que suba una masa de pan?",
+      "opciones": [
+        "Sal",
+        "Vinagre",
+        "Levadura",
+        "Aceite"
+      ],
+      "correcta": 2,
+      "explicacion": "La levadura produce gas durante la fermentación de la masa.",
+      "id": "comida-09",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Cuál de estos alimentos procede de las abejas?",
+      "opciones": [
+        "Mantequilla",
+        "Queso",
+        "Yogur",
+        "Miel"
+      ],
+      "correcta": 3,
+      "explicacion": "Las abejas producen miel a partir del néctar.",
+      "id": "comida-10",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Qué ingrediente es básico en una tortilla de patatas?",
+      "opciones": [
+        "Arroz",
+        "Harina",
+        "Pasta",
+        "Huevo"
+      ],
+      "correcta": 3,
+      "explicacion": "El huevo une las patatas al cuajarse.",
+      "id": "comida-11",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Qué fruta se utiliza en una limonada tradicional?",
+      "opciones": [
+        "Melocotón",
+        "Naranja",
+        "Pera",
+        "Limón"
+      ],
+      "correcta": 3,
+      "explicacion": "El zumo de limón es la base de la limonada.",
+      "id": "comida-12",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Cuál de estos alimentos es un fruto seco?",
+      "opciones": [
+        "Almendra",
+        "Patata",
+        "Zanahoria",
+        "Calabacín"
+      ],
+      "correcta": 0,
+      "explicacion": "La almendra se consume como fruto seco.",
+      "id": "comida-13",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Qué verdura suele dar color naranja a una crema de zanahoria?",
+      "opciones": [
+        "Zanahoria",
+        "Puerro",
+        "Coliflor",
+        "Espinaca"
+      ],
+      "correcta": 0,
+      "explicacion": "La zanahoria aporta el color naranja de esa crema.",
+      "id": "comida-14",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Qué utensilio se usa para escurrir pasta?",
+      "opciones": [
+        "Batidor",
+        "Rallador",
+        "Rodillo",
+        "Colador"
+      ],
+      "correcta": 3,
+      "explicacion": "El colador permite separar la pasta del agua de cocción.",
+      "id": "comida-15",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Qué ingrediente es la base del hummus tradicional?",
+      "opciones": [
+        "Patata",
+        "Garbanzos",
+        "Arroz",
+        "Manzana"
+      ],
+      "correcta": 1,
+      "explicacion": "El hummus tradicional se prepara principalmente con garbanzos.",
+      "id": "comida-16",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿De qué planta se obtienen las palomitas?",
+      "opciones": [
+        "Trigo",
+        "Maíz",
+        "Arroz",
+        "Avena"
+      ],
+      "correcta": 1,
+      "explicacion": "Las palomitas se elaboran con una variedad de maíz.",
+      "id": "comida-17",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Qué alimento se elabora cuajando leche?",
+      "opciones": [
+        "Pan",
+        "Aceite",
+        "Mermelada",
+        "Queso"
+      ],
+      "correcta": 3,
+      "explicacion": "La cuajada de la leche es la base para elaborar queso.",
+      "id": "comida-18",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Qué ingrediente es típico de una ensalada caprese?",
+      "opciones": [
+        "Atún",
+        "Patata",
+        "Mozzarella",
+        "Lentejas"
+      ],
+      "correcta": 2,
+      "explicacion": "La caprese combina tomate, mozzarella y albahaca.",
+      "id": "comida-19",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Qué hierba da su sabor característico al pesto genovés?",
+      "opciones": [
+        "Eneldo",
+        "Albahaca",
+        "Menta",
+        "Romero"
+      ],
+      "correcta": 1,
+      "explicacion": "La albahaca es el ingrediente característico del pesto genovés.",
+      "id": "comida-20",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Qué técnica cocina alimentos sumergiéndolos en aceite caliente?",
+      "opciones": [
+        "Hervir",
+        "Freír",
+        "Cocer al vapor",
+        "Congelar"
+      ],
+      "correcta": 1,
+      "explicacion": "Freír consiste en cocinar en grasa o aceite caliente.",
+      "id": "comida-21",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Qué técnica cocina con el vapor del agua?",
+      "opciones": [
+        "Saltear",
+        "Cocer al vapor",
+        "Freír",
+        "Asar"
+      ],
+      "correcta": 1,
+      "explicacion": "El vapor transmite el calor al alimento.",
+      "id": "comida-22",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿De qué cereal se hacen habitualmente los copos de avena?",
+      "opciones": [
+        "Arroz",
+        "Centeno",
+        "Avena",
+        "Maíz"
+      ],
+      "correcta": 2,
+      "explicacion": "Los copos de avena proceden de los granos de avena.",
+      "id": "comida-23",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Qué ingrediente es la base del tofu?",
+      "opciones": [
+        "Patata",
+        "Soja",
+        "Trigo",
+        "Arroz"
+      ],
+      "correcta": 1,
+      "explicacion": "El tofu se elabora a partir de soja.",
+      "id": "comida-24",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Qué salsa se prepara tradicionalmente con huevo y aceite emulsionados?",
+      "opciones": [
+        "Mayonesa",
+        "Salsa de tomate",
+        "Pesto",
+        "Salsa de soja"
+      ],
+      "correcta": 0,
+      "explicacion": "La mayonesa es una emulsión basada en huevo y aceite.",
+      "id": "comida-25",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Qué líquido se obtiene al exprimir naranjas?",
+      "opciones": [
+        "Caldo",
+        "Leche",
+        "Vinagre",
+        "Zumo de naranja"
+      ],
+      "correcta": 3,
+      "explicacion": "Al exprimir las naranjas se obtiene su zumo.",
+      "id": "comida-26",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Qué ingrediente se utiliza para preparar una infusión de té?",
+      "opciones": [
+        "Lentejas",
+        "Harina",
+        "Hojas de té",
+        "Granos de cacao"
+      ],
+      "correcta": 2,
+      "explicacion": "La infusión se obtiene de las hojas de la planta del té.",
+      "id": "comida-27",
+      "dificultad": "dificil"
+    },
+    {
+      "pregunta": "¿Qué utensilio se utiliza para extender una masa?",
+      "opciones": [
+        "Rallador",
+        "Rodillo",
+        "Colador",
+        "Sacacorchos"
+      ],
+      "correcta": 1,
+      "explicacion": "El rodillo sirve para aplanar y extender masas.",
+      "id": "comida-28",
+      "dificultad": "facil"
+    },
+    {
+      "pregunta": "¿Qué fruto se utiliza en el gazpacho rojo tradicional como base principal?",
+      "opciones": [
+        "Tomate",
+        "Plátano",
+        "Pera",
+        "Coco"
+      ],
+      "correcta": 0,
+      "explicacion": "El tomate es la base del gazpacho rojo tradicional.",
+      "id": "comida-29",
+      "dificultad": "media"
+    },
+    {
+      "pregunta": "¿Qué ingrediente es básico en un merengue?",
+      "opciones": [
+        "Patata",
+        "Arroz",
+        "Queso",
+        "Clara de huevo"
+      ],
+      "correcta": 3,
+      "explicacion": "El merengue se prepara batiendo claras con azúcar.",
+      "id": "comida-30",
+      "dificultad": "dificil"
+    }
+  ]
+}
