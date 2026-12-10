@@ -90,7 +90,9 @@ const DOM = {
   correctCount: document.getElementById("correct-count"),
   incorrectCount: document.getElementById("incorrect-count"),
   restartBtn: document.getElementById("restart-btn"),
-  exitBtn: document.getElementById("exit-btn")
+  exitBtn: document.getElementById("exit-btn"),
+  rulesDialog: document.getElementById("rules-dialog"),
+  progressContainer: document.querySelector(".progress-bar-container")
 };
 
 // ==========================================
@@ -124,6 +126,7 @@ function iniciarJuego(claveCategoria) {
   estadoJuego.puntuacion = 0;
   estadoJuego.respuestasCorrectas = 0;
   estadoJuego.respuestasIncorrectas = 0;
+  clearInterval(temporizadorInterval);
 
   // Actualizar UI inicial
   if (DOM.displayNombre) DOM.displayNombre.textContent = estadoJuego.nombreJugador;
@@ -162,6 +165,10 @@ function cargarPreguntaActual() {
     const porcentajeProgreso = (estadoJuego.indicePreguntaActual / totalPreguntas) * 100;
     DOM.progressBar.style.width = `${porcentajeProgreso}%`;
   }
+  if (DOM.progressContainer) {
+    DOM.progressContainer.setAttribute("aria-valuemax", totalPreguntas);
+    DOM.progressContainer.setAttribute("aria-valuenow", estadoJuego.indicePreguntaActual);
+  }
 
   // Generar dinámicamente los botones de respuesta
   if (DOM.optionsContainer) {
@@ -178,6 +185,8 @@ function cargarPreguntaActual() {
       DOM.optionsContainer.appendChild(btnOpcion);
     });
   }
+
+  iniciarTemporizador();
 }
 
 let tiempoRestante = 15;
@@ -202,14 +211,27 @@ function iniciarTemporizador() {
 
       clearInterval(temporizadorInterval);
 
-      bloquearOpciones();
-
-      document.getElementById("next-btn").classList.remove("hidden");
+      resolverTiempoAgotado();
 
     }
 
   }, 1000);
 
+}
+
+function detenerTemporizador() {
+  clearInterval(temporizadorInterval);
+}
+
+function resolverTiempoAgotado() {
+  const preguntaActual = estadoJuego.preguntas[estadoJuego.indicePreguntaActual];
+  const botones = DOM.optionsContainer.querySelectorAll(".option-btn");
+  bloquearOpciones();
+  if (botones[preguntaActual.correcta]) {
+    botones[preguntaActual.correcta].classList.add("correct");
+  }
+  estadoJuego.respuestasIncorrectas++;
+  DOM.nextBtn.classList.remove("hidden");
 }
 
 // ==========================================
@@ -226,22 +248,20 @@ function evaluarRespuesta(indiceSeleccionado, botonClickeado) {
 
   // Bloquear todas las opciones para prevenir múltiples respuestas
   bloquearOpciones();
+  detenerTemporizador();
 
   if (esCorrecta) {
-    botonClickeado.style.backgroundColor = "var(--success, #22c55e)";
-    botonClickeado.style.borderColor = "var(--success, #22c55e)";
+    botonClickeado.classList.add("correct");
     estadoJuego.puntuacion += PUNTOS_POR_ACIERTO;
     estadoJuego.respuestasCorrectas++;
   } else {
-    botonClickeado.style.backgroundColor = "var(--danger, #ef4444)";
-    botonClickeado.style.borderColor = "var(--danger, #ef4444)";
+    botonClickeado.classList.add("incorrect");
     estadoJuego.respuestasIncorrectas++;
 
     // Revelar la opción correcta en verde
     const botones = DOM.optionsContainer.querySelectorAll(".option-btn");
     if (botones[preguntaActual.correcta]) {
-      botones[preguntaActual.correcta].style.backgroundColor = "var(--success, #22c55e)";
-      botones[preguntaActual.correcta].style.borderColor = "var(--success, #22c55e)";
+      botones[preguntaActual.correcta].classList.add("correct");
     }
   }
 
@@ -271,12 +291,14 @@ function bloquearOpciones() {
  * Avanza a la siguiente pregunta o dispara la pantalla final.
  */
 function avanzarSiguientePregunta() {
+  detenerTemporizador();
   estadoJuego.indicePreguntaActual++;
 
   if (estadoJuego.indicePreguntaActual < estadoJuego.preguntas.length) {
     cargarPreguntaActual();
   } else {
     if (DOM.progressBar) DOM.progressBar.style.width = "100%";
+    if (DOM.progressContainer) DOM.progressContainer.setAttribute("aria-valuenow", estadoJuego.preguntas.length);
     mostrarPantallaResultados();
   }
 }
@@ -300,6 +322,11 @@ function mostrarPantallaResultados() {
 // 9. EVENT LISTENERS E INICIALIZACIÓN
 // ==========================================
 document.addEventListener("DOMContentLoaded", () => {
+  const abrirReglas = () => DOM.rulesDialog?.showModal();
+  const cerrarReglas = () => DOM.rulesDialog?.close();
+  document.getElementById("rules-btn")?.addEventListener("click", abrirReglas);
+  document.getElementById("close-rules-btn")?.addEventListener("click", cerrarReglas);
+  document.getElementById("rules-ok-btn")?.addEventListener("click", cerrarReglas);
   // Selección de categoría e inicio
   DOM.btnsCategoria.forEach(btn => {
     btn.addEventListener("click", () => {
@@ -329,6 +356,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Botón Salir
   if (DOM.exitBtn) {
     DOM.exitBtn.addEventListener("click", () => {
+      detenerTemporizador();
       if (DOM.inputNombre) DOM.inputNombre.value = "";
       cambiarPantalla(DOM.startScreen);
     });
