@@ -13,25 +13,41 @@
       <h1>Quiz Game</h1>
       <p class="subtitle">Introduce tu nombre y elige categoría:</p>
       <div class="input-group">
-        <input type="text" id="player-name" placeholder="Tu nombre..." autocomplete="off" required>
+        <label class="visually-hidden" for="player-name">Tu nombre</label>
+        <input type="text" id="player-name" placeholder="Tu nombre..." autocomplete="off" maxlength="30">
       </div>
+      <button id="rules-btn" type="button" class="rules-link">¿Cómo se juega?</button>
       <div class="category-buttons">
         <button type="button" class="btn btn-category" data-category="deportes">Categoría A (Deportes)</button>
         <button type="button" class="btn btn-category" data-category="comida">Categoría B (Comida)</button>
       </div>
     </section>
 
+    <dialog id="rules-dialog" class="rules-dialog" aria-labelledby="rules-title">
+      <div class="rules-dialog-content">
+        <button id="close-rules-btn" type="button" class="close-dialog" aria-label="Cerrar reglas">×</button>
+        <h2 id="rules-title">¿Cómo se juega?</h2>
+        <ol>
+          <li>Escribe tu nombre y elige Deportes o Comida.</li>
+          <li>Responde las 3 preguntas antes de que termine el tiempo de cada una (15 segundos).</li>
+          <li>Cada acierto suma 10 puntos. Un fallo o quedarse sin tiempo cuenta como incorrecta.</li>
+          <li>Al final verás tu puntuación y podrás jugar otra vez.</li>
+        </ol>
+        <button id="rules-ok-btn" type="button" class="btn btn-primary">¡A jugar!</button>
+      </div>
+    </dialog>
+
     <!-- PANTALLA 2: JUEGO -->
     <section id="quiz-screen" class="screen hidden">
-      <header class="quiz-header">
+      <header class="quiz-header" aria-label="Estado de la partida">
         <span>Jugador: <strong id="display-player-name">-</strong></span>
         <span>Tiempo: <strong id="timer">15</strong>s</span>
         <span>Puntos: <strong id="current-score">0</strong></span>
       </header>
-      <div class="progress-bar-container">
+      <div class="progress-bar-container" role="progressbar" aria-label="Progreso de la partida" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0">
         <div id="progress-bar" class="progress-bar"></div>
       </div>
-      <div class="question-container">
+      <div class="question-container" aria-live="polite">
         <span id="question-number">Pregunta 1</span>
         <h2 id="question-text">Cargando pregunta...</h2>
       </div>
@@ -43,8 +59,8 @@
     <section id="results-screen" class="screen hidden">
       <h2>¡Partida Finalizada!</h2>
       <p>Jugador: <span id="final-player-name"></span></p>
-      <p>Puntuación Final: <span id="final-score">0</span></p>
-      <p>Correctas: <strong id="correct-count">0</strong> | Incorrectas: <strong id="incorrect-count">0</strong></p>
+      <p class="final-score-line">Puntuación final: <span id="final-score">0</span> puntos</p>
+      <p>Correctas: <strong id="correct-count">0</strong> <span aria-hidden="true">|</span> Incorrectas: <strong id="incorrect-count">0</strong></p>
       <div class="results-actions">
         <button id="restart-btn" class="btn btn-primary">Volver a Jugar</button>
         <button id="exit-btn" class="btn btn-outline">Salir</button>
